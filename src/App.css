@@ -1,0 +1,353 @@
+/* ── Global Reset ─────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+}
+
+/* ── App Header ───────────────────────────────────────── */
+.app-header {
+  background: #1877f2;
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.header-subtitle {
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* ── Layout ───────────────────────────────────────────── */
+.layout {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px 12px;
+}
+
+/* ── Stats Bar ────────────────────────────────────────── */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 12px 16px;
+  text-align: center;
+  border: 0.5px solid #e4e6eb;
+}
+
+.stat-val {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.stat-lbl {
+  font-size: 11px;
+  color: #65676b;
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Filter Tabs ──────────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  padding: 7px 18px;
+  border-radius: 20px;
+  border: 1.5px solid #d0d0d0;
+  background: white;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #444;
+  transition: all 0.15s;
+}
+
+.filter-btn:hover {
+  border-color: #1877f2;
+  color: #1877f2;
+}
+
+.filter-btn.active {
+  background: #1877f2;
+  color: white;
+  border-color: #1877f2;
+}
+
+/* ── Post Card ────────────────────────────────────────── */
+.post-card {
+  background: white;
+  border-radius: 12px;
+  border: 0.5px solid #e4e6eb;
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.post-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ── HIGH-VISIBILITY OVERRIDE for AI-detected posts ─── */
+.post-card.ai-detected {
+  border: 2px solid #e04040;
+  box-shadow: 0 0 0 3px rgba(224, 64, 64, 0.08);
+}
+
+/* ── AI Warning Banner ────────────────────────────────── */
+.ai-banner {
+  background: #fff0f0;
+  border-bottom: 1.5px solid #f5c6c6;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-banner-icon {
+  width: 28px;
+  height: 28px;
+  background: #e04040;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.ai-banner-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #c0392b;
+}
+
+.ai-banner-desc {
+  font-size: 12px;
+  color: #7f1d1d;
+  margin-top: 2px;
+}
+
+.ai-badge {
+  margin-left: auto;
+  background: #e04040;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+/* ── Post Header ──────────────────────────────────────── */
+.post-header {
+  padding: 14px 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.post-user {
+  font-size: 14px;
+  font-weight: 700;
+  color: #050505;
+}
+
+.post-meta {
+  font-size: 12px;
+  color: #65676b;
+  margin-top: 2px;
+}
+
+/* ── Post Body ────────────────────────────────────────── */
+.post-body {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #1c1e21;
+  line-height: 1.6;
+}
+
+/* ── Image Placeholder ────────────────────────────────── */
+.post-image-placeholder {
+  width: 100%;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.post-emoji {
+  font-size: 48px;
+}
+
+.post-image-label {
+  font-size: 12px;
+  color: #999;
+}
+
+/* ── Confidence Bar ───────────────────────────────────── */
+.confidence-bar {
+  padding: 10px 16px 12px;
+}
+
+.conf-label {
+  font-size: 11px;
+  color: #65676b;
+  margin-bottom: 4px;
+}
+
+.conf-track {
+  background: #e4e6eb;
+  border-radius: 4px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.conf-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+/* ── Post Footer (Actions) ────────────────────────────── */
+.post-footer {
+  padding: 8px 16px 12px;
+  display: flex;
+  gap: 4px;
+  border-top: 0.5px solid #e4e6eb;
+  margin-top: 4px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 7px;
+  border: none;
+  background: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #65676b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background 0.12s;
+}
+
+.action-btn:hover {
+  background: #f0f2f5;
+}
+
+/* ── Empty State ──────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #65676b;
+}
+
+/* ── API-specific additions ───────────────────────────────── */
+.classify-btn {
+  width: 100%;
+  padding: 12px;
+  background: #1877f2;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: background 0.15s;
+}
+.classify-btn:hover { background: #1565c0; }
+.classify-btn:disabled { background: #90aee8; cursor: not-allowed; }
+
+.pending-overlay {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f0f4ff;
+  border-bottom: 1px solid #dce5f5;
+}
+.spinner {
+  width: 18px; height: 18px;
+  border: 2px solid #c0ccee;
+  border-top-color: #1877f2;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.pending-text { font-size: 13px; color: #3a5a9e; }
+
+.safe-banner {
+  background: #f0fff4;
+  border-bottom: 1.5px solid #b7e4c7;
+  padding: 8px 16px;
+  font-size: 12px;
+  color: #1a7f3c;
+  font-weight: 500;
+}
+
+.ai-banner-reason { font-size: 11px; color: #7f1d1d; margin-top: 3px; }
+
+.api-note {
+  background: #fffbe6;
+  border: 1px solid #f5d97a;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: #7a5c00;
+  line-height: 1.5;
+}
